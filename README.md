@@ -1,73 +1,115 @@
-# React + TypeScript + Vite
+# Weather Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web app built with React + TypeScript + Vite to check current weather by city and country using the OpenWeather API.
 
-Currently, two official plugins are available:
+<div align="center">
+    <br />
+    <br />
+    <a href="https://meek-swan-c94ee9.netlify.app/">
+    <img width="1271" height="626" alt="Captura de pantalla 2026-02-05 a las 22 07 34" src="https://github.com/user-attachments/assets/a45cd274-9c3b-40b2-91c4-c89163c1ac2a" />
+    </a>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+  </h1>
+</div>
 
-## React Compiler
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Features
 
-## Expanding the ESLint configuration
+- Search by city and country
+- Form validation and error handling
+- Loading state with spinner
+- Current, min, and max temperature display
+- Type-safe data validation with Zod
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Built with
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* [![React][React-badge]][React-url]
+* [![TypeScript][TypeScript-badge]][TypeScript-url]
+* [![Vite][Vite-badge]][Vite-url]
+* [![Axios][Axios-badge]][Axios-url]
+* [![Zod][Zod-badge]][Zod-url]
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Requirements
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 18+ (recommended)
+- An OpenWeather API key
+
+## Installation
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Environment Variables
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Create a .env file at the project root with:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+VITE_API_KEY=YOUR_OPENWEATHER_API_KEY
 ```
+
+Create your API key at https://openweathermap.org/api
+
+## Available Scripts
+
+```bash
+# development
+npm run dev
+
+# production build
+npm run build
+
+# preview build
+npm run preview
+
+# lint
+npm run lint
+```
+
+## Project Structure
+
+```text
+src/
+  components/
+    Alert/
+    Form/
+    Spinner/
+    WeatherDetail/
+  hooks/
+    useWeather.ts
+  utils/
+    index.ts
+  types/
+    index.ts
+  App.tsx
+  main.tsx
+```
+
+## How It Works
+
+1. The form submits city and country.
+2. The app calls OpenWeather Geocoding to get lat/lon.
+3. It fetches current weather with lat/lon.
+4. The response is validated with Zod and rendered.
+
+## APIs Used
+
+- Geocoding: https://api.openweathermap.org/geo/1.0/direct
+- Weather: https://api.openweathermap.org/data/2.5/weather
+
+## Notes
+
+- Temperatures are converted from Kelvin to °C on the client.
+- If the city is not found, an error message is shown.
+
+<!-- MARKDOWN LINKS & IMAGES -->
+[React-badge]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
+[React-url]: https://reactjs.org/
+[TypeScript-badge]: https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white
+[TypeScript-url]: https://www.typescriptlang.org/
+[Vite-badge]: https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white
+[Vite-url]: https://vitejs.dev/
+[Axios-badge]: https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge&logo=axios&logoColor=white
+[Axios-url]: https://axios-http.com/
+[Zod-badge]: https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white
+[Zod-url]: https://zod.dev/
